@@ -22,6 +22,7 @@ void player_init(Player *pp, int *keys) {
   *pp = p;
 
 }
+
 void player_update  (Player *pp) {
   Player p = *pp;
 
@@ -54,7 +55,8 @@ void player_update  (Player *pp) {
 void player_draw    (Player *pp, u32 *fb) {
   Player p = *pp;
 
-  draw_rect(fb, p.x-16, p.y-16, 32, 32, 0x3FFF00);
+  draw_circle(fb, p.x-16, p.y-16, 16, 0xFF0000);
+  draw_circle(fb, p.x-4, p.y-4, 4, 0xEFEFEF);    // MERRY CHRISTMASS (I AM NOT THAT GOOD AT ARTS)
 
   *pp = p;
 }
