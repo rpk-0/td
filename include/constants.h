@@ -7,6 +7,10 @@
 #define W 480
 #define H 360
 
+#define K_LEFT  20
+#define K_RIGHT 19
+#define K_DOWN  18
+#define K_UP    17
 
 typedef uint8_t   u8;
 typedef uint16_t  u16;
