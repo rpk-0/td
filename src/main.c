@@ -2,6 +2,7 @@
 
 #include "constants.h"
 #include "gutils.h"
+#include "player.h"
 
 typedef struct fenster Win;
 
@@ -9,12 +10,16 @@ int main(int argc, char **argv, char **envp) {
   u32 fb[W*H];
   Win w = {.title="TD Game", .width=W, .height=H, .buf=fb};
 
+  Player p;
+  player_init(&p, w.keys);
+
   fenster_open(&w);
 
   while(!fenster_loop(&w)) {
     clear_buf(fb, 0x3F7FFF);
 
-    draw_rect(fb, W/2 - 16, H/2 - 16, 32, 32, 0x3FFF00);
+    player_update(&p);
+    player_draw(&p, fb);
 
     fenster_sleep(16);
   }
