@@ -15,13 +15,25 @@ int main(int argc, char **argv, char **envp) {
 
   fenster_open(&w);
 
+  const int target_ms = (1.0f/TARGET_FPS) * 1000;
+
+  i64 tms=0;
+  u8  dt, delta; // dt=process_time, delta=frames_delay (ms)
+  int fps;
+
   while(!fenster_loop(&w)) {
+    tms = gtime();
     clear_buf(fb, 0x3F7FFF);
 
     player_update(&p);
     player_draw(&p, fb);
 
-    fenster_sleep(16);
+    dt = gtime() - tms;
+    fenster_sleep( target_ms - dt );
+    delta = gtime() - tms;
+
+    fps= 1/(delta/1000.0f);
+    printf("fps = %d\n", fps);
   }
  
   fenster_close(&w);
